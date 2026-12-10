@@ -1,4 +1,4 @@
-# Occams-razor
+# occams-razor
 
 [Occam's Razor is Only as Sharp as Your ELBO]() by Anonymous 
 
