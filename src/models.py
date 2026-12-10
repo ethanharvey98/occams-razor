@@ -83,6 +83,7 @@ class BaseCovariance(torch.nn.Module):
         dist = torch.distributions.MultivariateNormal(loc, scale_tril=scale_tril)
         return dist.sample((num_samples,))
 
+    
 class FullRankCovariance(BaseCovariance):
     
     def __init__(self, m, S, sigma_f, sigma_n2, tau, temp, cold):
@@ -116,6 +117,7 @@ class FullRankCovariance(BaseCovariance):
     def covariance(self):
         return self.S
     
+    
 class DiagonalCovariance(BaseCovariance):
     
     def __init__(self, m, s, sigma_f, sigma_n2, tau, temp, cold):
@@ -145,7 +147,8 @@ class DiagonalCovariance(BaseCovariance):
         
     def covariance(self):
         return torch.diag(self.s)
-                
+
+    
 class LowRankPlusDiagonalCovariance(BaseCovariance):
     
     def __init__(self, C, d_2, k, L, m, sigma_f, sigma_n2, tau, temp, cold):
@@ -207,6 +210,7 @@ class LowRankPlusDiagonalCovariance(BaseCovariance):
         S[self.k:, self.k:].diagonal().add_(self.d_2)
         return S
 
+    
 class LowRankCovariance(LowRankPlusDiagonalCovariance):
     def __init__(self, C, d_2, k, L, m, sigma_f, sigma_n2, tau, temp, cold):
         super().__init__(C, d_2, k, L, m, sigma_f, sigma_n2, tau, temp, cold)
@@ -218,12 +222,21 @@ class LowRankCovariance(LowRankPlusDiagonalCovariance):
         self.sigma_f_update(Phi, y)
         self.sigma_n2_update(Phi, y)
         
+        
 class EmpiricalBayesMixin:
     def step(self, Phi, y):
         super().step(Phi, y)
         self.tau_update(Phi)
 
+        
 class FullRankCovarianceEmpiricalBayesMixin(EmpiricalBayesMixin, FullRankCovariance): pass
+
+
 class DiagonalCovarianceEmpiricalBayesMixin(EmpiricalBayesMixin, DiagonalCovariance): pass
+
+
 class LowRankPlusDiagonalCovarianceEmpiricalBayesMixin(EmpiricalBayesMixin, LowRankPlusDiagonalCovariance): pass
+
+
 class LowRankCovarianceEmpiricalBayesMixin(EmpiricalBayesMixin, LowRankCovariance): pass
+

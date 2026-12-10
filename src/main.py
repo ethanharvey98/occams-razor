@@ -139,7 +139,6 @@ def main():
             model.load_state_dict(best_checkpoint["model"])
             Phi = phi(X)
             
-            
             snr = ((outputscale ** 2 * torch.sum(Phi ** 2)) / (N * noise ** 2)).item()
             snr_hat = ((model.sigma_f ** 2 * torch.sum(Phi ** 2)) / (N * model.sigma_n2)).item()
             snr_ratio = snr_hat / snr
